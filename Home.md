@@ -11,14 +11,13 @@
 최근 발생한 오류를 반환합니다.
 
 ### Kiwi 인스턴시 생성 및 관리
-**`PKIWI kiwi_init(const char* modelPath, int maxCache, int numThread);`**
+**`PKIWI kiwi_init(const char* modelPath, int numThread, int options);`**
 
 Kiwi 인스턴스를 생성합니다. 반환된 PKIWI값은 Kiwi 인스턴스의 핸들입니다.
 * modelPath: 모델 파일의 경로를 지정합니다. ""를 주면 현재 프로그램의 실행 경로에서 모델 파일을 찾습니다.
-* maxCache: 성능 향상을 위해 사용할 결과 캐시의 크기를 설정합니다.
--1을 입력시 사용가능한 메모리 한도 내에서 최대한으로 캐시를 사용합니다. **-1로 설정했을때에는 메모리 사용량이 계속 증가할 수 있으므로 상황에 따라서 `kiwi_clearCache`를 호출하여 캐시를 비워 메모리 사용량을 줄일 수 있습니다.**
 * numThread: 형태소 분석시 동시에 작업을 진행할 thread의 개수를 지정합니다.
 1을 입력시 단일 스레드로 작동하며, 0을 입력하면 현재 환경에서 사용가능한 CPU 코어 개수에 맞춰 멀티스레딩을 진행합니다.
+* options: (0.61 버전에서 추가) 1일 경우 기본 사전(위키백과 제목을 바탕으로 구축된 추가 단어 목록 https://raw.githubusercontent.com/bab2min/Kiwi/master/ModelGenerator/default.dict )을 로드하며, 0일 경우 로드하지 않습니다.
 
 **`int kiwi_loadUserDict(PKIWI handle, const char* dictPath);`**
 
